@@ -31,3 +31,5 @@ dist-ssr
 
 # Vitest (informe de cobertura)
 /coverage/
+
+.env

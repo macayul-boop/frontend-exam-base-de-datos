@@ -16,6 +16,7 @@ import SecretarioHorario from './pages/secretario/SecretarioHorario';
 import NutricionistaAgenda from './pages/nutricionista/NutricionistaAgenda';
 import NutricionistaFichaClinica from './pages/nutricionista/NutricionistaFichaClinica';
 import PrivateRoute from './componente/Headers/PrivateRoute';
+import AdministradorAlimentos from './pages/administracion/AdministradorAlimentos';
 
 function App() {
 
@@ -39,11 +40,11 @@ function App() {
             {/* Rutas Empleados */}
             <Route path='/administracion/empleados' element={<PrivateRoute rolesPermitidos={["ADMINISTRADOR"]}> <AdministracionEmpleado /> </PrivateRoute>} />
             <Route path='/administracion/servicios' element={<PrivateRoute rolesPermitidos={["ADMINISTRADOR"]}> <AdministracionServicios /> </PrivateRoute>} />
+            <Route path='/administracion/alimentos' element={<PrivateRoute rolesPermitidos={["ADMINISTRADOR", "NUTRICIONISTA"]}> <AdministradorAlimentos></AdministradorAlimentos> </PrivateRoute>}></Route>
             <Route path='/secretario/reserva' element={<PrivateRoute rolesPermitidos={["SECRETARIO"]}> <SecretarioReserva/> </PrivateRoute>}/>
             <Route path='/secretario/horario' element={<PrivateRoute rolesPermitidos={["SECRETARIO"]}> <SecretarioHorario/> </PrivateRoute>}/>
             <Route path='/nutricionista/agenda' element={<PrivateRoute rolesPermitidos={["NUTRICIONISTA"]}> <NutricionistaAgenda/> </PrivateRoute>}/>
             <Route path='/nutricionista/fichaClinica' element={<PrivateRoute rolesPermitidos={["NUTRICIONISTA"]}> <NutricionistaFichaClinica/> </PrivateRoute>}/>
-
           </Route>
         </Routes>
       </AuthProvider>
